@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import {  Schibsted_Grotesk, Martian_Mono, Geist } from "next/font/google";
 import "./globals.css";
-import LightRays from './../components/LightRays';  
+import LightRays from './../components/LightRays';
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
+import { PostHogProvider } from "@/components/PostHogProvider";
+import { PostHogPageView } from "@/components/PostHogPageView";
+import { Suspense } from "react";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -19,7 +22,7 @@ const MartianMono = Martian_Mono({
 
 export const metadata: Metadata = {
   title: "Dev Event",
-  description: "The Hub for every dev event you must'n miss",
+  description: "The hub for every dev event you mustn't miss",
 };
 
 export default function RootLayout({
@@ -33,6 +36,8 @@ export default function RootLayout({
       className={cn("h-full", "antialiased", SchibstedGrotesk.variable, MartianMono.variable, "font-sans", geist.variable)}
     >
       <body className="min-h-full flex flex-col">
+      <PostHogProvider>
+      <Suspense fallback={null}><PostHogPageView /></Suspense>
 
       <Navbar />
 
@@ -58,6 +63,7 @@ export default function RootLayout({
         {children}
       </main>
 
+      </PostHogProvider>
       </body>
     </html>
   );
